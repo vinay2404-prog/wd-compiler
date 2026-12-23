@@ -4,6 +4,15 @@ import jwt from "jsonwebtoken";
 import { User } from "../models/User";
 import { AuthRequest } from "../middlewares/verifyToken";
 
+const isProd = process.env.NODE_ENV === "production";
+
+const getCookieOptions = () => ({
+  path: "/",
+  httpOnly: true,
+  sameSite: (isProd ? "none" : "lax") as "none" | "lax",
+  secure: isProd,
+});
+
 export const signup = async (req: Request, res: Response) => {
   const { username, email, password } = req.body;
   const usernameRegex = /^[a-zA-Z0-9]+$/;
@@ -37,10 +46,8 @@ export const signup = async (req: Request, res: Response) => {
     );
 
     res.cookie("token", jwtToken, {
-      path: "/",
+      ...getCookieOptions(),
       expires: new Date(Date.now() + 1000 * 60 * 60 * 24),
-      httpOnly: true,
-      sameSite: "lax",
     });
 
     return res.status(201).send({
@@ -90,10 +97,8 @@ export const login = async (req: Request, res: Response) => {
     );
 
     res.cookie("token", jwtToken, {
-      path: "/",
+      ...getCookieOptions(),
       expires: new Date(Date.now() + 1000 * 60 * 60 * 24),
-      httpOnly: true,
-      sameSite: "lax",
     });
 
     return res.status(200).send({
@@ -109,7 +114,7 @@ export const login = async (req: Request, res: Response) => {
 
 export const logout = async (req: Request, res: Response) => {
   try {
-    res.clearCookie("token");
+    res.clearCookie("token", getCookieOptions());
     return res.status(200).send({ message: "logged out successfully!" });
   } catch (error) {
     return res.status(500).send({ message: "Error logging out!", error });

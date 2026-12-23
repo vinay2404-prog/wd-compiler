@@ -7,6 +7,13 @@ exports.userDetails = exports.logout = exports.login = exports.signup = void 0;
 const bcrypt_1 = __importDefault(require("bcrypt"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const User_1 = require("../models/User");
+const isProd = process.env.NODE_ENV === "production";
+const getCookieOptions = () => ({
+    path: "/",
+    httpOnly: true,
+    sameSite: (isProd ? "none" : "lax"),
+    secure: isProd,
+});
 const signup = async (req, res) => {
     const { username, email, password } = req.body;
     const usernameRegex = /^[a-zA-Z0-9]+$/;
@@ -34,10 +41,8 @@ const signup = async (req, res) => {
             expiresIn: "1d",
         });
         res.cookie("token", jwtToken, {
-            path: "/",
+            ...getCookieOptions(),
             expires: new Date(Date.now() + 1000 * 60 * 60 * 24),
-            httpOnly: true,
-            sameSite: "lax",
         });
         return res.status(201).send({
             username: user.username,
@@ -75,10 +80,8 @@ const login = async (req, res) => {
             expiresIn: "1d",
         });
         res.cookie("token", jwtToken, {
-            path: "/",
+            ...getCookieOptions(),
             expires: new Date(Date.now() + 1000 * 60 * 60 * 24),
-            httpOnly: true,
-            sameSite: "lax",
         });
         return res.status(200).send({
             username: existingUser.username,
@@ -94,7 +97,7 @@ const login = async (req, res) => {
 exports.login = login;
 const logout = async (req, res) => {
     try {
-        res.clearCookie("token");
+        res.clearCookie("token", getCookieOptions());
         return res.status(200).send({ message: "logged out successfully!" });
     }
     catch (error) {

@@ -5,22 +5,32 @@ import { dbConnect } from "./lib/dbConnect";
 import { compilerRouter } from "./routes/compilerRouter";
 import { userRouter } from "./routes/userRouter";
 import cookieParser from "cookie-parser";
+
+config();
+
 const app = express();
+const PORT = process.env.PORT || 4000;
+const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(
+  Boolean
+) as string[];
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
     credentials: true,
-    origin: ["http://localhost:5173", process.env.CLIENT_URL!],
+    origin: allowedOrigins,
   })
 );
-config();
+
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 app.use("/compiler", compilerRouter);
 app.use("/user", userRouter);
 
 dbConnect();
-app.listen(4000, () => {
-  console.log("http://localhost:4000");
+app.listen(PORT, () => {
+  console.log(`http://localhost:${PORT}`);
 });
