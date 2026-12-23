@@ -23,6 +23,10 @@ app.use(
   })
 );
 
+app.get("/", (_req, res) => {
+  res.status(200).json({ status: "ok", service: "wd-compiler-server" });
+});
+
 app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
 });

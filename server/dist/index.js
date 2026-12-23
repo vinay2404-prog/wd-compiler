@@ -20,6 +20,9 @@ app.use((0, cors_1.default)({
     credentials: true,
     origin: allowedOrigins,
 }));
+app.get("/", (_req, res) => {
+    res.status(200).json({ status: "ok", service: "wd-compiler-server" });
+});
 app.get("/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
 });
