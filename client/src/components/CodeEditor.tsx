@@ -1,8 +1,4 @@
-import React from "react";
-import CodeMirror from "@uiw/react-codemirror";
-import { tags as t } from "@lezer/highlight";
-import { draculaInit } from "@uiw/codemirror-theme-dracula";
-import { loadLanguage } from "@uiw/codemirror-extensions-langs";
+import Editor, { OnMount } from "@monaco-editor/react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import {
@@ -10,61 +6,74 @@ import {
   setCursorPosition,
   updateCodeValue,
 } from "@/redux/slices/compilerSlice";
+import Loader from "./Loader/Loader";
 
 interface CodeEditorProps {
   language?: LanguageType;
 }
 
+const FILE_PATHS: Record<LanguageType, string> = {
+  html: "index.html",
+  css: "style.css",
+  javascript: "script.js",
+};
+
 export default function CodeEditor({ language }: CodeEditorProps) {
   const dispatch = useDispatch();
-  const currentLanguage = useSelector(
-    (state: RootState) => state.compilerSlice.currentLanguage
-  );
-  const fullCode = useSelector(
-    (state: RootState) => state.compilerSlice.fullCode
-  );
-  const fontSize = useSelector(
-    (state: RootState) => state.compilerSlice.fontSize
+  const { currentLanguage, fullCode, fontSize, layout } = useSelector(
+    (state: RootState) => state.compilerSlice
   );
 
   const activeLanguage = language ?? currentLanguage;
 
-  const onChange = React.useCallback(
-    (value: string) => {
-      dispatch(updateCodeValue({ language: activeLanguage, value }));
-    },
-    [dispatch, activeLanguage]
-  );
+  const handleMount: OnMount = (editor) => {
+    editor.onDidChangeCursorPosition((e) => {
+      dispatch(
+        setCursorPosition({
+          line: e.position.lineNumber,
+          col: e.position.column,
+        })
+      );
+    });
+  };
 
   return (
-    <div className="h-full w-full overflow-hidden bg-[#282a36]">
-      <CodeMirror
-        value={fullCode[activeLanguage]}
+    <div className="h-full w-full overflow-hidden bg-[#1e1e1e]">
+      <Editor
         height="100%"
-        style={{ height: "100%", fontSize: `${fontSize}px` }}
-        className="code-editor h-full [&>.cm-editor]:h-full"
-        extensions={[loadLanguage(activeLanguage)!]}
-        onChange={onChange}
-        onUpdate={(viewUpdate) => {
-          if (viewUpdate.selectionSet) {
-            const pos = viewUpdate.state.selection.main.head;
-            const line = viewUpdate.state.doc.lineAt(pos);
-            dispatch(
-              setCursorPosition({
-                line: line.number,
-                col: pos - line.from + 1,
-              })
-            );
-          }
+        width="100%"
+        theme="vs-dark"
+        path={FILE_PATHS[activeLanguage]}
+        language={activeLanguage}
+        value={fullCode[activeLanguage]}
+        onChange={(value) =>
+          dispatch(
+            updateCodeValue({
+              language: activeLanguage,
+              value: value ?? "",
+            })
+          )
+        }
+        onMount={handleMount}
+        loading={
+          <div className="h-full w-full flex items-center justify-center bg-[#1e1e1e]">
+            <Loader />
+          </div>
+        }
+        options={{
+          fontSize,
+          fontFamily:
+            "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+          automaticLayout: true,
+          minimap: { enabled: layout !== "codepen-columns" },
+          scrollBeyondLastLine: false,
+          wordWrap: "on",
+          tabSize: 2,
+          smoothScrolling: true,
+          cursorBlinking: "smooth",
+          bracketPairColorization: { enabled: true },
+          padding: { top: 10 },
         }}
-        theme={draculaInit({
-          settings: {
-            caret: "#c6c6c6",
-            fontFamily:
-              "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
-          },
-          styles: [{ tag: t.comment, color: "#6272a4" }],
-        })}
       />
     </div>
   );
