@@ -10,6 +10,7 @@ import {
   Plus,
   Trash2,
   Check,
+  LayoutTemplate,
 } from "lucide-react";
 import { RootState } from "@/redux/store";
 import {
@@ -24,6 +25,15 @@ import {
 } from "@/redux/slices/compilerSlice";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "sonner";
 
 const PRESET_CDNS = [
@@ -52,34 +62,19 @@ const PRESET_CDNS = [
 const FILE_ITEMS: Array<{
   lang: LanguageType;
   filename: string;
-  badge: string;
   color: string;
   icon: typeof FileCode2;
 }> = [
-  {
-    lang: "html",
-    filename: "index.html",
-    badge: "HTML",
-    color: "text-orange-400",
-    icon: FileCode2,
-  },
-  {
-    lang: "css",
-    filename: "style.css",
-    badge: "CSS",
-    color: "text-sky-400",
-    icon: FileType2,
-  },
-  {
-    lang: "javascript",
-    filename: "script.js",
-    badge: "JS",
-    color: "text-yellow-400",
-    icon: Braces,
-  },
+  { lang: "html", filename: "index.html", color: "text-orange-400", icon: FileCode2 },
+  { lang: "css", filename: "style.css", color: "text-sky-400", icon: FileType2 },
+  { lang: "javascript", filename: "script.js", color: "text-yellow-400", icon: Braces },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  onOpenTemplates: () => void;
+}
+
+export default function Sidebar({ onOpenTemplates }: SidebarProps) {
   const dispatch = useDispatch();
   const {
     activeSidebarTab,
@@ -119,6 +114,11 @@ export default function Sidebar() {
           {activeSidebarTab === "cdn" && "External CDNs"}
           {activeSidebarTab === "settings" && "Workbench Settings"}
         </span>
+        {activeSidebarTab === "cdn" && externalCdns.length > 0 && (
+          <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
+            {externalCdns.length}
+          </Badge>
+        )}
       </div>
 
       {activeSidebarTab === "explorer" && (
@@ -162,18 +162,30 @@ export default function Sidebar() {
             )}
           </div>
 
-          <div className="p-2 border-t border-[#1e1e1e]">
-            <button
+          <div className="p-2 space-y-1.5 border-t border-[#1e1e1e]">
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
+              onClick={onOpenTemplates}
+              className="w-full h-7 justify-start text-xs gap-1.5"
+            >
+              <LayoutTemplate size={13} />
+              <span>Starter Templates</span>
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 dispatch(resetDefaultCode());
                 toast("Reset workspace to starter template");
               }}
-              className="w-full px-2 py-1.5 rounded text-xs flex items-center gap-1.5 text-neutral-400 hover:text-white hover:bg-[#2a2d2e] transition-colors"
+              className="w-full h-7 justify-start text-xs gap-1.5 text-neutral-400 hover:text-white"
             >
               <RotateCcw size={13} />
-              <span>Reset Starter Template</span>
-            </button>
+              <span>Reset Workspace</span>
+            </Button>
           </div>
         </div>
       )}
@@ -228,29 +240,32 @@ export default function Sidebar() {
           </div>
 
           {externalCdns.length > 0 && (
-            <div className="space-y-1 pt-1 border-t border-[#1e1e1e]">
-              <div className="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">
-                Active ({externalCdns.length})
-              </div>
-              {externalCdns.map((url) => (
-                <div
-                  key={url}
-                  className="flex items-center justify-between gap-1 bg-[#1e1e1e] px-2 py-1 rounded text-[11px]"
-                >
-                  <span className="truncate text-neutral-300" title={url}>
-                    {url.replace(/^https?:\/\//, "")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => dispatch(toggleExternalCdn(url))}
-                    className="text-neutral-400 hover:text-red-400 shrink-0"
-                    title="Remove CDN"
-                  >
-                    <Trash2 size={12} />
-                  </button>
+            <>
+              <Separator className="bg-[#1e1e1e]" />
+              <div className="space-y-1">
+                <div className="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">
+                  Active ({externalCdns.length})
                 </div>
-              ))}
-            </div>
+                {externalCdns.map((url) => (
+                  <div
+                    key={url}
+                    className="flex items-center justify-between gap-1 bg-[#1e1e1e] px-2 py-1 rounded text-[11px]"
+                  >
+                    <span className="truncate text-neutral-300" title={url}>
+                      {url.replace(/^https?:\/\//, "")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => dispatch(toggleExternalCdn(url))}
+                      className="text-neutral-400 hover:text-red-400 shrink-0"
+                      title="Remove CDN"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
       )}
@@ -261,72 +276,63 @@ export default function Sidebar() {
             <label className="text-[11px] text-neutral-400 block">
               Layout Mode
             </label>
-            <div className="grid grid-cols-1 gap-1">
-              {(
-                [
-                  ["vscode-split", "VSCode Split (Left / Right)"],
-                  ["codepen-columns", "CodePen 3-Pane + Preview"],
-                  ["vertical-split", "Top / Bottom Split"],
-                  ["preview-only", "Preview Only"],
-                ] as Array<[WorkbenchLayout, string]>
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => dispatch(setLayout(value))}
-                  className={`px-2 py-1.5 rounded text-left transition-colors ${
-                    layout === value
-                      ? "bg-[#007acc] text-white"
-                      : "bg-[#1e1e1e] hover:bg-[#2a2d2e] text-neutral-300"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <Select
+              value={layout}
+              onValueChange={(v) => dispatch(setLayout(v as WorkbenchLayout))}
+            >
+              <SelectTrigger className="h-8 text-xs bg-[#1e1e1e] border-[#3c3c3c]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="vscode-split">VSCode Split</SelectItem>
+                <SelectItem value="codepen-columns">
+                  CodePen 3-Pane + Preview
+                </SelectItem>
+                <SelectItem value="vertical-split">Top / Bottom Split</SelectItem>
+                <SelectItem value="preview-only">Preview Only</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] text-neutral-400 flex justify-between">
-              <span>Editor Font Size</span>
-              <span className="text-white">{fontSize}px</span>
+            <label className="text-[11px] text-neutral-400 block">
+              Editor Font Size
             </label>
-            <div className="flex gap-1">
-              {[12, 13, 14, 16, 18].map((sz) => (
-                <button
-                  key={sz}
-                  type="button"
-                  onClick={() => dispatch(setFontSize(sz))}
-                  className={`flex-1 py-1 rounded text-[11px] ${
-                    fontSize === sz
-                      ? "bg-[#007acc] text-white"
-                      : "bg-[#1e1e1e] hover:bg-[#2a2d2e] text-neutral-300"
-                  }`}
-                >
-                  {sz}
-                </button>
-              ))}
-            </div>
+            <Select
+              value={String(fontSize)}
+              onValueChange={(v) => dispatch(setFontSize(Number(v)))}
+            >
+              <SelectTrigger className="h-8 text-xs bg-[#1e1e1e] border-[#3c3c3c]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {[12, 13, 14, 16, 18].map((sz) => (
+                  <SelectItem key={sz} value={String(sz)}>
+                    {sz}px
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
-          <div className="flex items-center justify-between pt-1 border-t border-[#1e1e1e]">
+          <Separator className="bg-[#1e1e1e]" />
+
+          <div className="flex items-center justify-between">
             <div>
               <div className="text-neutral-200 font-medium">Auto-Run Preview</div>
               <div className="text-[10px] text-neutral-400">
                 Update live as you type
               </div>
             </div>
-            <button
+            <Button
               type="button"
+              size="sm"
+              variant={autoRun ? "success" : "secondary"}
+              className="h-7 px-2.5 text-[11px]"
               onClick={() => dispatch(setAutoRun(!autoRun))}
-              className={`px-2.5 py-1 rounded text-[11px] font-medium ${
-                autoRun
-                  ? "bg-emerald-600 text-white"
-                  : "bg-[#1e1e1e] text-neutral-400"
-              }`}
             >
               {autoRun ? "ON" : "OFF"}
-            </button>
+            </Button>
           </div>
         </div>
       )}

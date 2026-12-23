@@ -13,6 +13,7 @@ import {
   FileCode2,
   FileType2,
   Braces,
+  LayoutTemplate,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { useDispatch, useSelector } from "react-redux";
@@ -60,7 +61,11 @@ const LAYOUT_BUTTONS: Array<{
   { id: "preview-only", title: "Preview Only", icon: Maximize2 },
 ];
 
-export default function HelperHeader() {
+interface HelperHeaderProps {
+  onOpenTemplates?: () => void;
+}
+
+export default function HelperHeader({ onOpenTemplates }: HelperHeaderProps) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { urlId } = useParams();
@@ -210,6 +215,20 @@ export default function HelperHeader() {
           </Button>
         )}
 
+        {onOpenTemplates && (
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            className="h-7 px-2 text-xs gap-1 bg-[#1e1e1e] hover:bg-[#333333] text-neutral-200 border border-[#3c3c3c]"
+            onClick={onOpenTemplates}
+            title="Browse Starter Templates"
+          >
+            <LayoutTemplate size={13} />
+            <span className="hidden lg:inline">Templates</span>
+          </Button>
+        )}
+
         <Dialog>
           <DialogTrigger asChild>
             <Button
@@ -272,7 +291,21 @@ export default function HelperHeader() {
                 <span className="hidden md:inline">Update</span>
               </Button>
             )}
-            <Dialog>
+            {onOpenTemplates && (
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            className="h-7 px-2 text-xs gap-1 bg-[#1e1e1e] hover:bg-[#333333] text-neutral-200 border border-[#3c3c3c]"
+            onClick={onOpenTemplates}
+            title="Browse Starter Templates"
+          >
+            <LayoutTemplate size={13} />
+            <span className="hidden lg:inline">Templates</span>
+          </Button>
+        )}
+
+        <Dialog>
               <DialogTrigger asChild>
                 <Button
                   size="icon"

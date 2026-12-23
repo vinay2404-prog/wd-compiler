@@ -199,6 +199,18 @@ const compilerSlice = createSlice({
     },
     resetDefaultCode: (state) => {
       state.fullCode = DEFAULT_CODE;
+      state.externalCdns = [];
+    },
+    loadTemplate: (
+      state,
+      action: PayloadAction<{
+        code: CompilerSliceStateType["fullCode"];
+        cdns: string[];
+      }>
+    ) => {
+      state.fullCode = action.payload.code;
+      state.externalCdns = action.payload.cdns;
+      state.consoleLogs = [];
     },
     setLayout: (state, action: PayloadAction<WorkbenchLayout>) => {
       state.layout = action.payload;
@@ -265,6 +277,7 @@ export const {
   updateFullCode,
   updateIsOwner,
   resetDefaultCode,
+  loadTemplate,
   setLayout,
   setViewport,
   setFontSize,
