@@ -14,7 +14,6 @@ export default function StatusBar({ onOpenCommandPalette }: StatusBarProps) {
     cursorPosition,
     consoleLogs,
     externalCdns,
-    layout,
   } = useSelector((state: RootState) => state.compilerSlice);
 
   const errorCount = consoleLogs.filter((l) => l.level === "error").length;
@@ -62,9 +61,7 @@ export default function StatusBar({ onOpenCommandPalette }: StatusBarProps) {
         </span>
         <span className="hidden sm:inline">UTF-8</span>
         <span className="font-medium">
-          {layout === "codepen-columns"
-            ? "HTML / CSS / JS"
-            : langLabels[currentLanguage]}
+          {langLabels[currentLanguage]}
         </span>
         <button
           type="button"

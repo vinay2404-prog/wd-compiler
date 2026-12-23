@@ -61,17 +61,12 @@ export default function CommandPalette({
     },
     {
       group: "Layout",
-      label: "VSCode Split (Left / Right)",
+      label: "Split Right (Editor + Preview)",
       action: () => dispatch(setLayout("vscode-split")),
     },
     {
       group: "Layout",
-      label: "CodePen 3-Pane + Preview",
-      action: () => dispatch(setLayout("codepen-columns")),
-    },
-    {
-      group: "Layout",
-      label: "Top / Bottom Split",
+      label: "Split Down (Editor / Preview)",
       action: () => dispatch(setLayout("vertical-split")),
     },
     {

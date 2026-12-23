@@ -20,7 +20,7 @@ export const CODE_TEMPLATES: CodeTemplate[] = [
     cdns: [],
     code: {
       html: `<div class="card">
-  <span class="badge">VSCode + CodePen</span>
+  <span class="badge">VSCode Web</span>
   <h1>Web Dev Compiler</h1>
   <p>Edit HTML, CSS, and JavaScript live with console output.</p>
   <div class="input-row">
@@ -123,7 +123,7 @@ function addTask() {
       Ship web experiments faster in one workspace.
     </h1>
     <p class="text-slate-400 text-base sm:text-lg">
-      Combine VSCode editing ergonomics with instant CodePen previews and live console debugging.
+      Combine VSCode editing ergonomics with instant live previews and console debugging.
     </p>
     <div class="flex flex-wrap justify-center gap-3 pt-2">
       <button id="ctaBtn" class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-medium text-sm transition">

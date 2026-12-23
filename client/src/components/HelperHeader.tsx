@@ -1,6 +1,5 @@
 import {
   Code,
-  Columns3,
   Copy,
   Download,
   Maximize2,
@@ -55,9 +54,8 @@ const LAYOUT_BUTTONS: Array<{
   title: string;
   icon: typeof PanelLeft;
 }> = [
-  { id: "vscode-split", title: "VSCode Split (Left / Right)", icon: PanelLeft },
-  { id: "codepen-columns", title: "CodePen 3-Pane + Preview", icon: Columns3 },
-  { id: "vertical-split", title: "Top / Bottom Split", icon: PanelTop },
+  { id: "vscode-split", title: "Split Right (Editor + Preview)", icon: PanelLeft },
+  { id: "vertical-split", title: "Split Down (Editor / Preview)", icon: PanelTop },
   { id: "preview-only", title: "Preview Only", icon: Maximize2 },
 ];
 
@@ -144,8 +142,7 @@ export default function HelperHeader({ onOpenTemplates }: HelperHeaderProps) {
     <div className="h-[38px] shrink-0 bg-[#252526] border-b border-[#1e1e1e] text-white px-2 flex justify-between items-center gap-2 select-none overflow-x-auto">
       {/* Left: VSCode file tabs */}
       <div className="flex items-center h-full">
-        {layout !== "codepen-columns" &&
-          layout !== "preview-only" &&
+        {layout !== "preview-only" &&
           TABS.map((tab) => {
             const Icon = tab.icon;
             const active = currentLanguage === tab.lang;
@@ -166,11 +163,6 @@ export default function HelperHeader({ onOpenTemplates }: HelperHeaderProps) {
             );
           })}
 
-        {layout === "codepen-columns" && (
-          <span className="text-xs font-medium text-neutral-300 px-2">
-            CodePen 3-Pane Mode
-          </span>
-        )}
         {layout === "preview-only" && (
           <span className="text-xs font-medium text-neutral-300 px-2">
             Preview Mode

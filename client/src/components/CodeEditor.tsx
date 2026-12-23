@@ -20,7 +20,7 @@ const FILE_PATHS: Record<LanguageType, string> = {
 
 export default function CodeEditor({ language }: CodeEditorProps) {
   const dispatch = useDispatch();
-  const { currentLanguage, fullCode, fontSize, layout } = useSelector(
+  const { currentLanguage, fullCode, fontSize } = useSelector(
     (state: RootState) => state.compilerSlice
   );
 
@@ -65,7 +65,7 @@ export default function CodeEditor({ language }: CodeEditorProps) {
           fontFamily:
             "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           automaticLayout: true,
-          minimap: { enabled: layout !== "codepen-columns" },
+          minimap: { enabled: true },
           scrollBeyondLastLine: false,
           wordWrap: "on",
           tabSize: 2,

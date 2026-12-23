@@ -193,8 +193,7 @@ export default function Sidebar({ onOpenTemplates }: SidebarProps) {
       {activeSidebarTab === "cdn" && (
         <div className="p-2.5 space-y-3 text-xs">
           <p className="text-[11px] text-neutral-400 leading-relaxed">
-            Inject CSS or JS libraries directly into the live preview (CodePen
-            style).
+            Inject CSS or JS libraries directly into the live preview.
           </p>
 
           <form onSubmit={handleAddCustomCdn} className="flex gap-1">
@@ -284,11 +283,8 @@ export default function Sidebar({ onOpenTemplates }: SidebarProps) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="vscode-split">VSCode Split</SelectItem>
-                <SelectItem value="codepen-columns">
-                  CodePen 3-Pane + Preview
-                </SelectItem>
-                <SelectItem value="vertical-split">Top / Bottom Split</SelectItem>
+                <SelectItem value="vscode-split">Split Right</SelectItem>
+                <SelectItem value="vertical-split">Split Down</SelectItem>
                 <SelectItem value="preview-only">Preview Only</SelectItem>
               </SelectContent>
             </Select>

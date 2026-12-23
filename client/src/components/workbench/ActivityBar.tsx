@@ -32,7 +32,7 @@ export default function ActivityBar({
     icon: typeof Files;
   }> = [
     { id: "explorer", label: "Explorer (Files)", icon: Files },
-    { id: "cdn", label: "External CDNs (CodePen)", icon: PackagePlus },
+    { id: "cdn", label: "External CDNs", icon: PackagePlus },
     { id: "settings", label: "Editor Settings", icon: Settings },
   ];
 

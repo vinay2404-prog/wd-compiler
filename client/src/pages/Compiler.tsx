@@ -125,57 +125,9 @@ export default function Compiler() {
           <HelperHeader onOpenTemplates={() => setTemplatesOpen(true)} />
 
           <div className="flex-1 min-h-0">
-            {layout === "preview-only" && <RenderCode />}
-
-            {layout === "codepen-columns" && (
-              <ResizablePanelGroup direction="vertical" className="h-full">
-                <ResizablePanel defaultSize={50} minSize={20}>
-                  <ResizablePanelGroup
-                    direction={isMobile ? "vertical" : "horizontal"}
-                    className="h-full"
-                  >
-                    <ResizablePanel defaultSize={33} minSize={15}>
-                      <div className="h-full flex flex-col border-r border-[#1e1e1e]">
-                        <div className="h-6 px-2.5 bg-[#252526] border-b border-[#1e1e1e] text-[11px] font-semibold text-orange-400 flex items-center">
-                          HTML
-                        </div>
-                        <div className="flex-1 min-h-0">
-                          <CodeEditor language="html" />
-                        </div>
-                      </div>
-                    </ResizablePanel>
-                    <ResizableHandle />
-                    <ResizablePanel defaultSize={33} minSize={15}>
-                      <div className="h-full flex flex-col border-r border-[#1e1e1e]">
-                        <div className="h-6 px-2.5 bg-[#252526] border-b border-[#1e1e1e] text-[11px] font-semibold text-sky-400 flex items-center">
-                          CSS
-                        </div>
-                        <div className="flex-1 min-h-0">
-                          <CodeEditor language="css" />
-                        </div>
-                      </div>
-                    </ResizablePanel>
-                    <ResizableHandle />
-                    <ResizablePanel defaultSize={34} minSize={15}>
-                      <div className="h-full flex flex-col">
-                        <div className="h-6 px-2.5 bg-[#252526] border-b border-[#1e1e1e] text-[11px] font-semibold text-yellow-400 flex items-center">
-                          JS
-                        </div>
-                        <div className="flex-1 min-h-0">
-                          <CodeEditor language="javascript" />
-                        </div>
-                      </div>
-                    </ResizablePanel>
-                  </ResizablePanelGroup>
-                </ResizablePanel>
-                <ResizableHandle />
-                <ResizablePanel defaultSize={50} minSize={20}>
-                  <RenderCode />
-                </ResizablePanel>
-              </ResizablePanelGroup>
-            )}
-
-            {(layout === "vscode-split" || layout === "vertical-split") && (
+            {layout === "preview-only" ? (
+              <RenderCode />
+            ) : (
               <ResizablePanelGroup
                 direction={
                   isMobile || layout === "vertical-split"

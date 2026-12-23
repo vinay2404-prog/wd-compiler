@@ -3,7 +3,6 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 export type LanguageType = "html" | "css" | "javascript";
 export type WorkbenchLayout =
   | "vscode-split"
-  | "codepen-columns"
   | "vertical-split"
   | "preview-only";
 export type ViewportPreset = "desktop" | "tablet" | "mobile";
@@ -39,7 +38,7 @@ export interface CompilerSliceStateType {
 
 const DEFAULT_CODE = {
   html: `<div class="card">
-  <span class="badge">VSCode + CodePen</span>
+  <span class="badge">VSCode Web</span>
   <h1>Web Dev Compiler</h1>
   <p>Edit HTML, CSS, and JavaScript live with console output.</p>
   <div class="input-row">
